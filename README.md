@@ -1,38 +1,20 @@
-# Happy Hour
+# Happy Hour 🍸
 
-Jeu de gestion de bar en 2D, développé en Java avec JavaFX dans le cadre d'un projet de programmation orientée objet à Epitech Marseille.
+**Jeu 2D de gestion de bar en Java / JavaFX : préparer les bonnes boissons, servir vite, et repérer les enfants qui se glissent au comptoir.**
+
+![Java](https://img.shields.io/badge/Java-17%2B-orange) ![JavaFX](https://img.shields.io/badge/JavaFX-21-blue) ![Maven](https://img.shields.io/badge/build-Maven-C71A36) ![JUnit 5](https://img.shields.io/badge/tests-JUnit%205-25A162)
+
+## Contexte
+
+Projet de **programmation orientée objet** (module T-JAV-501) réalisé en **binôme** à **Epitech Marseille**, dans le cadre du **MSc Pro**, en **3 semaines** (novembre 2026).
+
+Objectif : concevoir un jeu 2D complet en Java, avec une architecture objet propre (héritage, design patterns), des tests et une documentation.
+
+## Le jeu
 
 Le joueur incarne **Melvin**, barman d'un bar chic. Pendant une soirée de 5 minutes, il doit préparer et servir les boissons de clients de plus en plus nombreux et exigeants, encaisser, et expulser d'un coup de pied les clients indésirables, surtout les enfants déguisés qui se glissent au comptoir.
 
 **But du jeu** : finir la soirée avec le meilleur score possible (chiffre d'affaires + pourboires).
-
-## Lancer le jeu
-
-### Prérequis
-
-- Java 17 ou plus récent
-- Maven
-
-### Commandes
-
-```bash
-git clone git@github.com:EpitechMscProPromo2029/T-JAV-501-MAR-5-1-2d_game-3.git
-cd T-JAV-501-MAR-5-1-2d_game-3
-mvn javafx:run
-```
-
-## Comment jouer
-
-### Contrôles
-
-| Action | Contrôle |
-| --- | --- |
-| Prendre un verre, un ingrédient, la cuillère ou le shaker | Clic gauche sur le poste |
-| Servir un client | Clic gauche sur le client |
-| Expulser un client (coup de pied) | Clic droit sur le client |
-| Ouvrir ou fermer le livre de recettes | Icône de livre, en haut à gauche |
-| Réglages | Icône d'engrenage, en haut à droite |
-| Pause | Barre Espace |
 
 ### Préparer une boisson
 
@@ -41,7 +23,7 @@ mvn javafx:run
 3. Pour un cocktail : utiliser la **cuillère** (stirred) ou le **shaker** (shaken).
 4. Cliquer sur le client pour le servir.
 
-Les recettes sont dans le livre de recettes. Chaque boisson est notée sur 10 (ingrédients, ordre, verre, technique) et le client paie **prix × note / 10**, plus un pourboire qui dépend de la note, de la rapidité et du type de client.
+Chaque boisson est notée sur 10 (ingrédients, ordre, verre, technique). Le client paie **prix × note / 10**, plus un pourboire qui dépend de la note, de la rapidité et du type de client.
 
 ### Les clients
 
@@ -53,27 +35,24 @@ Les recettes sont dans le livre de recettes. Chaque boisson est notée sur 10 (i
 | Généreux | Patience longue, pourboire doublé |
 | Enfant | Ne doit **jamais** être servi : il faut l'expulser, sinon c'est la descente de police |
 
-### Fin de partie
+**Fin de partie** : le bar ferme au bout de 5 minutes. **Défaite** si 10 clients sont perdus ou si un enfant est servi. Le score est enregistré dans le tableau des 10 meilleurs scores.
 
-- **Fin normale** : le bar ferme au bout de 5 minutes.
-- **Défaite** : 10 clients perdus, ou un enfant servi.
+### Contrôles
 
-Le score est ensuite enregistré dans le tableau des 10 meilleurs scores.
-
-### Touches de démo
-
-Pour montrer rapidement une situation pendant la soutenance :
-
-| Touche | Effet |
+| Action | Contrôle |
 | --- | --- |
-| E | Fait apparaître un enfant |
-| N | Passe à la phase suivante |
-| O | Fait apparaître un client |
-| A | Saute aux 15 dernières secondes |
+| Prendre un verre, un ingrédient, la cuillère ou le shaker | Clic gauche sur le poste |
+| Servir un client | Clic gauche sur le client |
+| Expulser un client (coup de pied) | Clic droit sur le client |
+| Livre de recettes | Icône de livre, en haut à gauche |
+| Réglages | Icône d'engrenage, en haut à droite |
+| Pause | Barre Espace |
+
+Touches de démo (pour la soutenance) : **E** fait apparaître un enfant, **O** un client, **N** passe à la phase suivante, **A** saute aux 15 dernières secondes.
 
 ## Architecture
 
-Le code suit le modèle **MVC** :
+Le code suit le modèle **MVC**. Le modèle ne dépend pas de JavaFX, ce qui permet de le tester unitairement.
 
 ```
 src/main/java/com/happyhour/
@@ -107,31 +86,76 @@ src/main/java/com/happyhour/
 - `Customer` (abstraite) → `NormalCustomer`, `RushedCustomer`, `PickyCustomer`, `GenerousCustomer`, `ChildCustomer`
 - `Drink` (abstraite) → `Beer`, `Wine`, `Cocktail` (abstraite) → `StirredCocktail`, `ShakenCocktail`
 
-## Tests
+Les diagrammes UML (classes, états d'un client, séquence d'une commande) sont dans [`docs/uml/`](docs/uml/), et les règles complètes dans le [Game Design Document](docs/GDD-Happy-Hour.pdf).
 
-Les tests JUnit 5 portent sur la logique du jeu (package `model`) : notation, pourboires, clients, service, fin de soirée, caisse et scores.
+![Vue d'ensemble des classes](docs/uml/classes-3-vue-ensemble.png)
+
+## Technologies
+
+- **Java 17+** (programmation orientée objet)
+- **JavaFX 21** (`javafx-controls`, `javafx-media`) pour l'affichage, les animations et le son
+- **Maven** pour le build
+- **JUnit 5** pour les tests, **JaCoCo** pour la couverture
+- **Javadoc** pour la documentation du code
+
+## Lancer le projet
+
+Prérequis : **Java 17 ou plus récent** et **Maven**. JavaFX est téléchargé automatiquement par Maven.
+
+```bash
+git clone https://github.com/liloutbbt/happy-hour-java-2d-game.git
+cd happy-hour-java-2d-game
+mvn javafx:run
+```
+
+### Tests
 
 ```bash
 mvn test
 ```
 
-La couverture est mesurée avec **JaCoCo** : environ **95 % des lignes du modèle** sont couvertes. Le rapport se trouve dans `target/site/jacoco/index.html` après les tests. Si ce fichier n'existe pas, génère-le avec `mvn test jacoco:report`.
+72 tests JUnit 5 couvrent la logique du jeu (package `model`) : notation, pourboires, clients, service, fin de soirée, caisse et scores. Environ **94 % des lignes du modèle** sont couvertes (rapport JaCoCo dans `target/site/jacoco/index.html`). La vue et le contrôleur JavaFX sont vérifiés en jouant.
 
-La vue et le contrôleur (JavaFX) ne sont pas testés automatiquement : ils sont vérifiés en jouant.
+### Documentation
 
-## Documentation
+```bash
+mvn javadoc:javadoc
+```
 
-- **Javadoc** : toutes les classes et méthodes publiques sont documentées.
-
-  ```bash
-  mvn javadoc:javadoc
-  ```
-
-  Le site est généré dans `target/site/apidocs/index.html` (ou `target/reports/apidocs/index.html` selon la version du plugin).
-
-- **[Game Design Document (GDD)](docs/GDD-Happy-Hour.pdf)** : règles complètes, équilibrage, interface et architecture.
+Le site est généré dans `target/site/apidocs/index.html` (ou `target/reports/apidocs/index.html` selon la version du plugin).
 
 ## Équipe
 
-- **Lilou** : logique du jeu (clients, moteur, boissons, score)
-- **Ruben** : visuel (direction artistique, assets, affichage JavaFX, effets et son)
+| Membre | Rôle |
+| --- | --- |
+| **Lilou Tibbaut** ([@liloutbbt](https://github.com/liloutbbt)) | Logique du jeu (clients, moteur, boissons, score), tests, écrans de menu, documentation |
+| **Ruben Bernardo Martins** ([@RubenBMartins](https://github.com/RubenBMartins)) | Visuel : direction artistique, sprites et décors, écran de jeu JavaFX, animations, effets, son et musique |
+
+Les crédits des sons et musiques sont dans [`src/main/resources/sounds/soundCredits.md`](src/main/resources/sounds/soundCredits.md).
+
+## Ce que j'ai réalisé
+
+- **Tout le modèle du jeu** (`model/`) : les 5 types de clients et leurs états (State), la fabrique de clients (Factory), les boissons, les recettes, la préparation et leur notation (Strategy), la soirée et ses phases (`GameSession`), la caisse et le tableau des scores sauvegardé dans un fichier.
+- **L'équilibrage**, centralisé dans `GameConfig`.
+- **Les tests JUnit 5** du modèle et la mesure de couverture avec JaCoCo.
+- **Le contrôleur** (clics, touches, boucle de jeu) et la communication modèle → vue (Observer, `GameListener`).
+- **Les écrans** de menu, pause, réglages, tutoriel, bilan et scores, et le livre de recettes.
+- **La réorganisation du code en packages MVC** et le nettoyage de l'écran de jeu, écrit à deux avec Ruben.
+- **La documentation** : Javadoc de toutes les classes, Game Design Document, diagrammes UML, README.
+
+## Ce que j'ai appris
+
+- Concevoir une architecture objet avant de coder (UML, GDD), puis l'appliquer : héritage, classes abstraites et design patterns choisis pour un vrai besoin.
+- Séparer la logique du jeu de l'affichage pour pouvoir la tester sans interface.
+- Travailler à deux sur le même dépôt : branches, pull requests et résolution de conflits.
+- Documenter un projet pour qu'une autre personne puisse le comprendre et le lancer.
+
+---
+
+## English summary
+
+**Happy Hour** is a 2D bar-management game written in **Java 17 / JavaFX 21**, built in **3 weeks by a team of two** as an object-oriented programming project at **Epitech Marseille (MSc Pro)**. The player is a bartender who must prepare drinks in the right order, serve demanding customers fast, and kick out the children sneaking up to the bar. The code follows **MVC** and uses the **State, Strategy, Factory and Observer** patterns. The game logic is independent from JavaFX and covered by **72 JUnit 5 tests (~94 % line coverage on the model)**.
+
+**My part:** the whole game model (customers, drinks and grading, game session, scoring), the unit tests, the controller, the menu/pause/settings/tutorial/summary/score screens, the MVC refactoring and the documentation (Javadoc, game design document, UML). **Ruben Bernardo Martins** ([@RubenBMartins](https://github.com/RubenBMartins)) did the art direction, sprites, in-game JavaFX rendering, animations, effects, sound and music.
+
+Run it with `mvn javafx:run` (Java 17+ and Maven required) and test it with `mvn test`.
